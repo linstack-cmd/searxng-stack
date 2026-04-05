@@ -1,0 +1,15 @@
+services:
+  gateway:
+    build: ./gateway
+    restart: always
+    environment:
+      - SEARXNG_TOKEN=${SEARXNG_TOKEN}
+    depends_on:
+      - searxng
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    restart: always
+    volumes:
+      - /srv/searxng/config:/etc/searxng
+      - /srv/searxng/cache:/var/cache/searxng
